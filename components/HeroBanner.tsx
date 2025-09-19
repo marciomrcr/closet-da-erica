@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import React, { useEffect, useState } from "react";
+import { WhatsAppButton } from "./WhatsAppButton";
 
 interface BannerSlide {
   id: number;
@@ -10,8 +10,8 @@ interface BannerSlide {
   title: string;
   subtitle: string;
   description: string;
-  buttonText: string;
-  buttonLink: string;
+  buttonText?: string;
+  buttonLink?: string;
   backgroundColor: string;
 }
 
@@ -30,8 +30,8 @@ const HeroBanner: React.FC<HeroBannerProps> = ({ className = "" }) => {
       subtitle: "Primavera/Verão 2024",
       description:
         "Descubra as últimas tendências em moda feminina. Peças únicas para mulheres que querem se destacar.",
-      buttonText: "Ver Coleção",
-      buttonLink: "/",
+      // buttonText: "Ver Coleção",
+      // buttonLink: "/",
       backgroundColor: "bg-gradient-to-r from-pink-400 to-purple-500",
     },
     {
@@ -41,8 +41,8 @@ const HeroBanner: React.FC<HeroBannerProps> = ({ className = "" }) => {
       subtitle: "Para todas as ocasiões",
       description:
         "Do casual ao formal, encontre o vestido perfeito para cada momento especial da sua vida.",
-      buttonText: "Ver Vestidos",
-      buttonLink: "/",
+      // buttonText: "Ver Vestidos",
+      // buttonLink: "/",
       backgroundColor: "bg-gradient-to-r from-blue-400 to-indigo-500",
     },
     {
@@ -52,8 +52,8 @@ const HeroBanner: React.FC<HeroBannerProps> = ({ className = "" }) => {
       subtitle: "Até 50% OFF",
       description:
         "Aproveite nossa mega promoção! Peças selecionadas com descontos imperdíveis.",
-      buttonText: "Ver Ofertas",
-      buttonLink: "/",
+      // buttonText: "Ver Ofertas",
+      // buttonLink: "/",
       backgroundColor: "bg-gradient-to-r from-red-400 to-pink-500",
     },
   ];
@@ -81,7 +81,7 @@ const HeroBanner: React.FC<HeroBannerProps> = ({ className = "" }) => {
 
   return (
     <section className={`relative overflow-hidden ${className}`}>
-      <div className="relative h-[500px] md:h-[600px]">
+      <div className="relative h-[600px] md:h-[600px]">
         {slides.map((slide, index) => (
           <div
             key={slide.id}
@@ -107,12 +107,12 @@ const HeroBanner: React.FC<HeroBannerProps> = ({ className = "" }) => {
                     <p className="text-lg md:text-xl mb-8 opacity-90 max-w-lg">
                       {slide.description}
                     </p>
-                    <Link
+                    {/* <Link
                       href={slide.buttonLink}
                       className="inline-block bg-white text-gray-900 px-8 py-3 rounded-full font-semibold text-lg hover:bg-gray-100 transition-colors duration-300 shadow-lg"
                     >
                       {slide.buttonText}
-                    </Link>
+                    </Link> */}
                   </div>
 
                   {/* Image */}
@@ -138,7 +138,7 @@ const HeroBanner: React.FC<HeroBannerProps> = ({ className = "" }) => {
       {/* Navigation Arrows */}
       <button
         onClick={prevSlide}
-        className="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-20 hover:bg-opacity-30 text-white p-3 rounded-full transition-all duration-300 backdrop-blur-sm"
+        className="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white/10 bg-opacity-20 hover:bg-opacity-30 text-pink-800 p-3 rounded-full transition-all duration-300 backdrop-blur-sm"
         aria-label="Slide anterior"
       >
         <svg
@@ -158,7 +158,7 @@ const HeroBanner: React.FC<HeroBannerProps> = ({ className = "" }) => {
 
       <button
         onClick={nextSlide}
-        className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-20 hover:bg-opacity-30 text-white p-3 rounded-full transition-all duration-300 backdrop-blur-sm"
+        className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white/10 bg-opacity-20 hover:bg-opacity-30 text-pink-800 p-3 rounded-full transition-all duration-300 backdrop-blur-sm"
         aria-label="Próximo slide"
       >
         <svg
@@ -192,9 +192,16 @@ const HeroBanner: React.FC<HeroBannerProps> = ({ className = "" }) => {
         ))}
       </div>
 
+      {/* WhatsApp Button - Fixed Position */}
+      <div className="fixed bottom-4 right-4 md:bottom-6 md:right-6 z-50">
+        <WhatsAppButton />
+      </div>
+
       {/* Floating Elements */}
       <div className="absolute top-10 right-10 bg-white bg-opacity-10 backdrop-blur-sm rounded-full px-4 py-2 text-white font-semibold hidden md:block">
-        <span className="text-sm">Frete Grátis</span>
+        <span className="text-sm text-purple-900">
+          Frete Grátis: Guamá e Terra Firme
+        </span>
       </div>
     </section>
   );

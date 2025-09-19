@@ -1,16 +1,7 @@
 // Enum para categorias de produtos
-export enum CategoriasProdutos {
-  VESTIDOS = "Vestidos",
-  BLUSAS = "Blusas",
-  CALCAS = "Calças",
-  SHORTS = "Shorts",
-  CONJUNTOS = "Conjuntos",
-  SAIAS = "Saias",
-  MACAQUINHOS = "Macaquinhos",
-}
 
 // Enum para categorias de badges (nomes exibidos nos badges)
-export enum CategoriasBadges {
+export enum Categorias {
   VESTIDOS_LONGOS = "Vestidos Longos",
   CONJUNTOS = "Conjuntos",
   JEANS = "Jeans",
@@ -22,20 +13,16 @@ export enum CategoriasBadges {
 }
 
 // Mapeamento entre badges e categorias de produtos
-export const CATEGORIA_MAPPING: Record<CategoriasBadges, CategoriasProdutos[]> =
-  {
-    [CategoriasBadges.VESTIDOS_LONGOS]: [CategoriasProdutos.VESTIDOS],
-    [CategoriasBadges.CONJUNTOS]: [CategoriasProdutos.CONJUNTOS],
-    [CategoriasBadges.JEANS]: [
-      CategoriasProdutos.CALCAS,
-      CategoriasProdutos.SHORTS,
-    ],
-    [CategoriasBadges.T_SHIRTS]: [CategoriasProdutos.BLUSAS],
-    [CategoriasBadges.BLUSAS]: [CategoriasProdutos.BLUSAS],
-    [CategoriasBadges.SAIAS]: [CategoriasProdutos.SAIAS],
-    [CategoriasBadges.TUBINHOS]: [CategoriasProdutos.VESTIDOS],
-    [CategoriasBadges.MACAQUINHOS]: [CategoriasProdutos.MACAQUINHOS],
-  };
+export const CATEGORIA_MAPPING: Record<Categorias, Categorias[]> = {
+  [Categorias.VESTIDOS_LONGOS]: [Categorias.VESTIDOS_LONGOS],
+  [Categorias.CONJUNTOS]: [Categorias.CONJUNTOS],
+  [Categorias.JEANS]: [Categorias.JEANS],
+  [Categorias.T_SHIRTS]: [Categorias.BLUSAS],
+  [Categorias.BLUSAS]: [Categorias.BLUSAS],
+  [Categorias.SAIAS]: [Categorias.SAIAS],
+  [Categorias.TUBINHOS]: [Categorias.TUBINHOS],
+  [Categorias.MACAQUINHOS]: [Categorias.MACAQUINHOS],
+};
 
 // Interface para produtos
 export interface Produto {
@@ -45,7 +32,7 @@ export interface Produto {
   originalPrice?: number;
   image: string;
   hoverImage: string;
-  category: CategoriasProdutos;
+  category: Categorias;
   Novidade?: boolean;
   Promocao?: boolean;
   colors: string[];
@@ -55,7 +42,7 @@ export interface Produto {
 // Interface para categorias de badges
 export interface CategoriaBadge {
   id: number;
-  name: CategoriasBadges;
+  name: Categorias;
   image: string;
   link: string;
 
@@ -71,7 +58,7 @@ export const ProdutosEmDestaque: Produto[] = [
     originalPrice: 199.9,
     image: "/vestido5.jpg",
     hoverImage: "/vestido6.jpg",
-    category: CategoriasProdutos.VESTIDOS,
+    category: Categorias.VESTIDOS_LONGOS,
     Novidade: true,
     Promocao: true,
     colors: ["#FF6B9D", "#4ECDC4", "#45B7D1", "#96CEB4"],
@@ -83,7 +70,7 @@ export const ProdutosEmDestaque: Produto[] = [
     price: 79.9,
     image: "/vestido1.jpg",
     hoverImage: "/vestido2.jpg",
-    category: CategoriasProdutos.BLUSAS,
+    category: Categorias.BLUSAS,
     Novidade: true,
     colors: ["#FF6B9D", "#000000", "#FFFFFF"],
     sizes: ["P", "M", "G"],
@@ -95,7 +82,7 @@ export const ProdutosEmDestaque: Produto[] = [
     originalPrice: 249.9,
     image: "/vestido3.jpg",
     hoverImage: "/vestido4.jpg",
-    category: CategoriasProdutos.CALCAS,
+    category: Categorias.JEANS,
     Novidade: true,
     colors: ["#8B4513", "#000000", "#2F4F4F"],
     sizes: ["36", "38", "40", "42", "44"],
@@ -106,7 +93,7 @@ export const ProdutosEmDestaque: Produto[] = [
     price: 299.9,
     image: "/calca1.jpg",
     hoverImage: "/calca2.jpg",
-    category: CategoriasProdutos.CONJUNTOS,
+    category: Categorias.CONJUNTOS,
     Novidade: true,
     colors: ["#FF6B9D", "#4ECDC4", "#000000"],
     sizes: ["P", "M", "G", "GG"],
@@ -118,7 +105,7 @@ export const ProdutosEmDestaque: Produto[] = [
     originalPrice: 499.9,
     image: "/tubinho1.jpg",
     hoverImage: "/tubinho2.jpg",
-    category: CategoriasProdutos.VESTIDOS,
+    category: Categorias.VESTIDOS_LONGOS,
     Promocao: true,
     colors: ["#FF1493", "#000000", "#4169E1"],
     sizes: ["P", "M", "G"],
@@ -129,7 +116,7 @@ export const ProdutosEmDestaque: Produto[] = [
     price: 99.9,
     image: "/vestido7.jpg",
     hoverImage: "/vestido8.jpg",
-    category: CategoriasProdutos.SHORTS,
+    category: Categorias.T_SHIRTS,
     colors: ["#4682B4", "#000080"],
     sizes: ["36", "38", "40", "42"],
   },
@@ -139,7 +126,7 @@ export const ProdutosEmDestaque: Produto[] = [
     price: 59.9,
     image: "/vestido9.jpg",
     hoverImage: "/vestido10.jpg",
-    category: CategoriasProdutos.BLUSAS,
+    category: Categorias.BLUSAS,
     colors: ["#FF6B9D", "#FFFFFF", "#000000", "#808080", "#4ECDC4"],
     sizes: ["P", "M", "G", "GG"],
   },
@@ -148,9 +135,9 @@ export const ProdutosEmDestaque: Produto[] = [
     name: "Vestido Tubinho Executivo",
     price: 199.9,
     originalPrice: 299.9,
-    image: "/tubinho1.jpg",
+    image: "/tubinho3.jpg",
     hoverImage: "/tubinho2.jpg",
-    category: CategoriasProdutos.VESTIDOS,
+    category: Categorias.TUBINHOS,
     Promocao: true,
     colors: ["#000000", "#2F4F4F", "#8B0000"],
     sizes: ["P", "M", "G", "GG"],
@@ -162,7 +149,67 @@ export const ProdutosEmDestaque: Produto[] = [
     originalPrice: 299.9,
     image: "/tubinho1.jpg",
     hoverImage: "/tubinho2.jpg",
-    category: CategoriasProdutos.VESTIDOS,
+    category: Categorias.TUBINHOS,
+    Promocao: true,
+    colors: ["#000000", "#2F4F4F", "#8B0000"],
+    sizes: ["P", "M", "G", "GG"],
+  },
+  {
+    id: 10,
+    name: "Blusa",
+    price: 199.9,
+    originalPrice: 299.9,
+    image: "/blusa.jpg",
+    hoverImage: "/blusa.jpg",
+    category: Categorias.BLUSAS,
+    Promocao: true,
+    colors: ["#000000", "#2F4F4F", "#8B0000"],
+    sizes: ["P", "M", "G", "GG"],
+  },
+  {
+    id: 11,
+    name: "Vestido Tubinho",
+    price: 199.9,
+    originalPrice: 299.9,
+    image: "/tubinho2.jpg",
+    hoverImage: "/tubinho2.jpg",
+    category: Categorias.TUBINHOS,
+    Promocao: true,
+    colors: ["#000000", "#2F4F4F", "#8B0000"],
+    sizes: ["P", "M", "G", "GG"],
+  },
+  {
+    id: 12,
+    name: "Macaquinho",
+    price: 199.9,
+    originalPrice: 299.9,
+    image: "/macaquinho/macaquinho1.jpg",
+    hoverImage: "/macaquinho/macaquinho2.jpg",
+    category: Categorias.MACAQUINHOS,
+    Promocao: true,
+    colors: ["#000000", "#2F4F4F", "#8B0000"],
+    sizes: ["P", "M", "G", "GG"],
+  },
+  {
+    id: 13,
+    name: "Macaquinho",
+    price: 199.9,
+    originalPrice: 299.9,
+    image: "/macaquinho/macaquinho2.jpg",
+    hoverImage: "/macaquinho/macaquinho1.jpg",
+    category: Categorias.MACAQUINHOS,
+    Promocao: true,
+    colors: ["#000000", "#2F4F4F", "#8B0000"],
+    sizes: ["P", "M", "G", "GG"],
+  },
+  {
+    id: 14,
+    name: "Saia",
+    price: 199.9,
+    originalPrice: 299.9,
+    image: "/saia.jpg",
+    hoverImage: "/saia.jpg",
+    category: Categorias.SAIAS,
     Promocao: true,
     colors: ["#000000", "#2F4F4F", "#8B0000"],
     sizes: ["P", "M", "G", "GG"],
@@ -173,7 +220,7 @@ export const ProdutosEmDestaque: Produto[] = [
 export const categorias: CategoriaBadge[] = [
   {
     id: 1,
-    name: CategoriasBadges.VESTIDOS_LONGOS,
+    name: Categorias.VESTIDOS_LONGOS,
     image: "/vestido8.jpg",
     link: "/",
 
@@ -181,25 +228,25 @@ export const categorias: CategoriaBadge[] = [
   },
   {
     id: 2,
-    name: CategoriasBadges.CONJUNTOS,
+    name: Categorias.CONJUNTOS,
     image: "/conjunto.jpg",
     link: "/",
   },
   {
     id: 3,
-    name: CategoriasBadges.JEANS,
+    name: Categorias.JEANS,
     image: "/jeans.jpg",
     link: "/",
   },
   {
     id: 4,
-    name: CategoriasBadges.T_SHIRTS,
+    name: Categorias.T_SHIRTS,
     image: "/T-Shirts.jpg",
     link: "/",
   },
   {
     id: 5,
-    name: CategoriasBadges.BLUSAS,
+    name: Categorias.BLUSAS,
     image: "/blusa.jpg",
     link: "/",
 
@@ -207,19 +254,19 @@ export const categorias: CategoriaBadge[] = [
   },
   {
     id: 6,
-    name: CategoriasBadges.SAIAS,
+    name: Categorias.SAIAS,
     image: "/saia.jpg",
     link: "/",
   },
   {
     id: 7,
-    name: CategoriasBadges.TUBINHOS,
+    name: Categorias.TUBINHOS,
     image: "/tubinho1.jpg",
     link: "/",
   },
   {
     id: 8,
-    name: CategoriasBadges.MACAQUINHOS,
+    name: Categorias.MACAQUINHOS,
     image: "/macaquinho/macaquinho1.jpg",
     link: "/",
   },

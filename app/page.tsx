@@ -32,7 +32,7 @@ const HomePage: React.FC = () => {
   return (
     <div className="min-h-screen bg-white">
       {/* Header */}
-      <Header />
+      <Header onCategoryClick={handleCategoryClick} />
 
       {/* Hero Banner */}
       <HeroBanner />
@@ -54,7 +54,7 @@ const HomePage: React.FC = () => {
       />
 
       {/* Footer */}
-      <Footer />
+      <Footer onCategoryClick={handleCategoryClick} />
     </div>
   );
 };

@@ -6,20 +6,45 @@ import React from "react";
 
 interface FooterProps {
   className?: string;
+  onCategoryClick?: (categoryId: number) => void;
 }
 
-const Footer: React.FC<FooterProps> = ({ className = "" }) => {
+// Mapeamento dos nomes das categorias para IDs
+const CATEGORY_NAME_TO_ID: Record<string, number> = {
+  "Vestidos Longos": 1, // VESTIDOS_LONGOS
+  Conjuntos: 2, // CONJUNTOS
+  Jeans: 3, // JEANS
+  "T-Shirts": 4, // T_SHIRTS
+  Blusas: 5, // BLUSAS
+  Saias: 6, // SAIAS
+  Tubinhos: 7, // TUBINHOS
+  Macaquinhos: 8, // MACAQUINHOS
+};
+
+const Footer: React.FC<FooterProps> = ({ className = "", onCategoryClick }) => {
+  const handleCategoryClick = (categoryName: string) => {
+    const categoryId = CATEGORY_NAME_TO_ID[categoryName];
+    if (categoryId && onCategoryClick) {
+      onCategoryClick(categoryId);
+    }
+  };
   return (
     <footer className={`bg-gray-900 text-white ${className}`}>
       {/* Main Footer */}
       <div className="container mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {/* Brand Section */}
           <div className="space-y-6">
             <div>
-              <h3 className="text-2xl font-bold text-pink-400 mb-4">
-                SCAR MODAS
-              </h3>
+              <Link href="/" className="flex items-center">
+                <Image
+                  src="/logo.png"
+                  alt="Logo"
+                  width={180}
+                  height={60}
+                  className="h-auto w-auto rounded-2xl pb-1"
+                />
+              </Link>
               <p className="text-gray-300 leading-relaxed">
                 Moda feminina com estilo e elegância. Peças únicas para mulheres
                 que querem se destacar em qualquer ocasião.
@@ -80,61 +105,22 @@ const Footer: React.FC<FooterProps> = ({ className = "" }) => {
                 </Link>
               </div>
             </div>
-          </div>
+            {/* Payment Methods */}
+            <div>
+              <h5 className="font-medium text-pink-400 mb-3">
+                Formas de Pagamento
+              </h5>
+              <div className="flex flex-wrap gap-2">
+                <span>✔️</span>
+                <h1>PIX</h1>
+                <span>✔️</span>
+                <h1>Cartão de Crédito</h1>
+                <span>✔️</span>
+                <h1>Débito</h1>
 
-          {/* Navigation Links */}
-          <div>
-            <h4 className="font-semibold mb-6">Navegação</h4>
-            <ul className="space-y-3">
-              <li>
-                <Link
-                  href="/"
-                  className="text-gray-300 hover:text-pink-400 transition-colors"
-                >
-                  Home
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/sobre"
-                  className="text-gray-300 hover:text-pink-400 transition-colors"
-                >
-                  Sobre Nós
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/produtos"
-                  className="text-gray-300 hover:text-pink-400 transition-colors"
-                >
-                  Produtos
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/promocoes"
-                  className="text-gray-300 hover:text-pink-400 transition-colors"
-                >
-                  Promoções
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/blog"
-                  className="text-gray-300 hover:text-pink-400 transition-colors"
-                >
-                  Blog
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/contato"
-                  className="text-gray-300 hover:text-pink-400 transition-colors"
-                >
-                  Contato
-                </Link>
-              </li>
-            </ul>
+                {/* Payment Icons */}
+              </div>
+            </div>
           </div>
 
           {/* Categories */}
@@ -142,52 +128,68 @@ const Footer: React.FC<FooterProps> = ({ className = "" }) => {
             <h4 className="font-semibold mb-6">Categorias</h4>
             <ul className="space-y-3">
               <li>
-                <Link
-                  href="/vestidos"
-                  className="text-gray-300 hover:text-pink-400 transition-colors"
+                <button
+                  onClick={() => handleCategoryClick("Vestidos Longos")}
+                  className="text-gray-300 hover:text-pink-400 transition-colors cursor-pointer"
                 >
-                  Vestidos
-                </Link>
+                  Vestidos Longos
+                </button>
               </li>
               <li>
-                <Link
-                  href="/blusas"
-                  className="text-gray-300 hover:text-pink-400 transition-colors"
-                >
-                  Blusas
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/calcas"
-                  className="text-gray-300 hover:text-pink-400 transition-colors"
-                >
-                  Calças
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/shorts"
-                  className="text-gray-300 hover:text-pink-400 transition-colors"
-                >
-                  Shorts
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/conjuntos"
-                  className="text-gray-300 hover:text-pink-400 transition-colors"
+                <button
+                  onClick={() => handleCategoryClick("Conjuntos")}
+                  className="text-gray-300 hover:text-pink-400 transition-colors cursor-pointer"
                 >
                   Conjuntos
-                </Link>
+                </button>
               </li>
               <li>
-                <Link
-                  href="/acessorios"
-                  className="text-gray-300 hover:text-pink-400 transition-colors"
+                <button
+                  onClick={() => handleCategoryClick("Jeans")}
+                  className="text-gray-300 hover:text-pink-400 transition-colors cursor-pointer"
                 >
-                  Acessórios
-                </Link>
+                  Jeans
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => handleCategoryClick("T-Shirts")}
+                  className="text-gray-300 hover:text-pink-400 transition-colors cursor-pointer"
+                >
+                  T-Shirts
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => handleCategoryClick("Blusas")}
+                  className="text-gray-300 hover:text-pink-400 transition-colors cursor-pointer"
+                >
+                  Blusas
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => handleCategoryClick("Saias")}
+                  className="text-gray-300 hover:text-pink-400 transition-colors cursor-pointer"
+                >
+                  Saias
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => handleCategoryClick("Tubinhos")}
+                  className="text-gray-300 hover:text-pink-400 transition-colors cursor-pointer"
+                >
+                  Tubinhos
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => handleCategoryClick("Macaquinhos")}
+                  className="text-gray-300 hover:text-pink-400 transition-colors cursor-pointer"
+                >
+                  Macaquinhos
+                </button>
               </li>
             </ul>
           </div>
@@ -216,7 +218,8 @@ const Footer: React.FC<FooterProps> = ({ className = "" }) => {
                     </svg>
                     <span>(85) 99999-9999</span>
                   </div>
-                  <div className="flex items-center">
+                  {/* Email */}
+                  {/* <div className="flex items-center">
                     <svg
                       className="w-4 h-4 mr-2 text-pink-400"
                       fill="none"
@@ -231,7 +234,7 @@ const Footer: React.FC<FooterProps> = ({ className = "" }) => {
                       />
                     </svg>
                     <span>contato@scarmodas.com.br</span>
-                  </div>
+                  </div> */}
                 </div>
               </div>
 
@@ -248,125 +251,6 @@ const Footer: React.FC<FooterProps> = ({ className = "" }) => {
               </div>
 
               {/* Quick Links */}
-              <div>
-                <h5 className="font-medium text-pink-400 mb-2">
-                  Central de Ajuda
-                </h5>
-                <ul className="space-y-2 text-sm">
-                  <li>
-                    <Link
-                      href="/faq"
-                      className="text-gray-300 hover:text-pink-400 transition-colors"
-                    >
-                      Perguntas Frequentes
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/trocas-devolucoes"
-                      className="text-gray-300 hover:text-pink-400 transition-colors"
-                    >
-                      Trocas e Devoluções
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/rastreamento"
-                      className="text-gray-300 hover:text-pink-400 transition-colors"
-                    >
-                      Rastrear Pedido
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/guia-tamanhos"
-                      className="text-gray-300 hover:text-pink-400 transition-colors"
-                    >
-                      Guia de Tamanhos
-                    </Link>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Payment Methods */}
-      <div className="border-t border-gray-800">
-        <div className="container mx-auto px-4 py-6">
-          <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-            <div>
-              <h5 className="font-medium text-pink-400 mb-3">
-                Formas de Pagamento
-              </h5>
-              <div className="flex flex-wrap gap-2">
-                {/* Payment Icons */}
-                <div className="bg-white rounded p-2">
-                  <Image
-                    src="/images/payment/visa.png"
-                    alt="Visa"
-                    width={40}
-                    height={24}
-                  />
-                </div>
-                <div className="bg-white rounded p-2">
-                  <Image
-                    src="/images/payment/mastercard.png"
-                    alt="Mastercard"
-                    width={40}
-                    height={24}
-                  />
-                </div>
-                <div className="bg-white rounded p-2">
-                  <Image
-                    src="/images/payment/pix.png"
-                    alt="PIX"
-                    width={40}
-                    height={24}
-                  />
-                </div>
-                <div className="bg-white rounded p-2">
-                  <Image
-                    src="/images/payment/boleto.png"
-                    alt="Boleto"
-                    width={40}
-                    height={24}
-                  />
-                </div>
-                <div className="bg-white rounded p-2">
-                  <Image
-                    src="/images/payment/american-express.png"
-                    alt="American Express"
-                    width={40}
-                    height={24}
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <h5 className="font-medium text-pink-400 mb-3">
-                Segurança & Certificações
-              </h5>
-              <div className="flex gap-2">
-                <div className="bg-white rounded p-2">
-                  <Image
-                    src="/images/security/ssl.png"
-                    alt="SSL Certificate"
-                    width={40}
-                    height={24}
-                  />
-                </div>
-                <div className="bg-white rounded p-2">
-                  <Image
-                    src="/images/security/google-safe.png"
-                    alt="Google Safe Browsing"
-                    width={40}
-                    height={24}
-                  />
-                </div>
-              </div>
             </div>
           </div>
         </div>
@@ -377,7 +261,7 @@ const Footer: React.FC<FooterProps> = ({ className = "" }) => {
         <div className="container mx-auto px-4 py-6">
           <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
             <div className="text-sm text-gray-400">
-              © 2024 Scar Modas. Todos os direitos reservados.
+              © 2024 Closet da Erica. Todos os direitos reservados.
             </div>
             <div className="flex flex-wrap gap-4 text-sm">
               <Link

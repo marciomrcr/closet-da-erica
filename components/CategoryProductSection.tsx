@@ -1,6 +1,6 @@
 import React from 'react';
 import ProductGrid from './ProductGrid';
-import { ProdutosEmDestaque, CATEGORIA_MAPPING, CategoriasBadges, Produto } from '../types/ProdutosCategorias';
+import { ProdutosEmDestaque, CATEGORIA_MAPPING, Categorias, Produto } from '../types/ProdutosCategorias';
 
 interface CategoryProductSectionProps {
   selectedCategoryId: number | null;
@@ -10,12 +10,12 @@ export const CategoryProductSection: React.FC<CategoryProductSectionProps> = ({ 
   if (!selectedCategoryId) return null;
 
   // Encontrar a categoria selecionada
-  const selectedCategory = Object.values(CategoriasBadges).find((_, index) => index + 1 === selectedCategoryId);
+  const selectedCategory = Object.values(Categorias).find((_, index) => index + 1 === selectedCategoryId);
   
   if (!selectedCategory) return null;
 
   // Obter as categorias de produtos correspondentes usando o mapeamento
-  const mappedCategories = CATEGORIA_MAPPING[selectedCategory as CategoriasBadges];
+  const mappedCategories = CATEGORIA_MAPPING[selectedCategory as Categorias];
   
   if (!mappedCategories) return null;
 
